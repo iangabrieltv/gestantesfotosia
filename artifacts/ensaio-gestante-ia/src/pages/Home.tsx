@@ -168,7 +168,7 @@ export default function Home() {
             <motion.div variants={fadeInUp} className="flex flex-col items-center justify-center gap-4">
               <div className="relative group inline-block">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <WhatsAppButton text="Quero Meu Ensaio Agora! 💬" className="relative w-full sm:w-auto shadow-xl" size="xl" />
+                <WhatsAppButton text="Quero Meu Ensaio Agora" className="relative w-full sm:w-auto shadow-xl" size="xl" showIcon={true} />
               </div>
               <p className="text-sm text-muted-foreground flex items-center justify-center gap-2 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
@@ -286,8 +286,8 @@ export default function Home() {
               </div>
               <p className="text-sm text-foreground mb-4 italic">"Estava sem dinheiro para um estúdio. Essa foi a melhor decisão que tomei na gravidez! As fotos ficaram tão reais que minha família achou que eu tinha ido na praia!"</p>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center text-secondary-foreground font-bold">
-                  B
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-primary/20 shrink-0">
+                  <img src={`${import.meta.env.BASE_URL}images/social-proof-bruna.png`} alt="Bruna Costa" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-foreground">Bruna Costa</h4>
@@ -306,8 +306,8 @@ export default function Home() {
               </div>
               <p className="text-sm text-foreground mb-4 italic">"Perfeito! A qualidade da imagem é absurda de boa. Imprimi em um quadro gigante para o quarto do bebê e não perdeu qualidade nenhuma."</p>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent-foreground font-bold">
-                  C
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-accent/20 shrink-0">
+                  <img src={`${import.meta.env.BASE_URL}images/social-proof-camila.png`} alt="Camila Oliveira" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-foreground">Camila Oliveira</h4>
@@ -475,7 +475,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 text-center">
-            <WhatsAppButton text="Começar Agora! 🎉" size="xl" />
+            <WhatsAppButton text="Começar Agora" size="xl" showIcon={true} />
           </div>
         </div>
       </section>
@@ -491,7 +491,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground">Valores promocionais de lançamento.</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start max-w-6xl mx-auto">
             
             {/* BRONZE */}
             <motion.div 
@@ -502,7 +502,7 @@ export default function Home() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
               <h3 className="text-xl font-display font-semibold text-muted-foreground mb-2">BRONZE</h3>
-              <p className="text-sm text-muted-foreground mb-6 h-10">Plano Isca - Para você testar nossa qualidade</p>
+              <p className="text-sm text-muted-foreground mb-6 min-h-[2.5rem]">Plano Teste — Veja a qualidade antes de tudo</p>
               <div className="mb-6 flex items-baseline">
                 <span className="text-2xl font-semibold mr-1">R$</span>
                 <span className="text-5xl font-display font-bold text-foreground">5,50</span>
@@ -517,62 +517,65 @@ export default function Home() {
                   <span>Alta Resolução (4K)</span>
                 </li>
               </ul>
-              <WhatsAppButton text="Quero Este Plano" variant="outline" className="w-full" size="lg" />
+              <WhatsAppButton text="Quero o Plano Bronze" plan="bronze" variant="outline" className="w-full" size="lg" showIcon={true} />
             </motion.div>
 
-            {/* GOLD (Anchored & Highlighted) */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative bg-gradient-to-b from-white to-primary/5 rounded-3xl p-8 border-2 border-primary shadow-2xl shadow-primary/20 transform lg:-translate-y-4 z-10 overflow-hidden group"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-6 py-1.5 rounded-full text-sm font-bold tracking-wider flex items-center gap-1 shadow-md">
-                <Star className="w-4 h-4 fill-current" /> MAIS VENDIDO
+            {/* GOLD (Anchored & Highlighted) — wrapper has no overflow-hidden so badge is visible */}
+            <div className="relative pt-5 lg:-translate-y-4 z-10">
+              {/* Badge is outside the overflow-hidden card */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 bg-primary text-white px-5 py-1.5 rounded-full text-sm font-bold tracking-wider flex items-center gap-1.5 shadow-lg whitespace-nowrap">
+                <Star className="w-3.5 h-3.5 fill-current" /> MAIS VENDIDO
               </div>
-              
-              <h3 className="text-2xl font-display font-bold text-primary mb-2 mt-4 text-center">OURO</h3>
-              <p className="text-sm text-muted-foreground mb-4 text-center h-10">Ensaio completo para o seu álbum de memórias</p>
-              
-              <div className="text-center mb-1">
-                <span className="text-sm text-muted-foreground line-through">De: R$ 49,90</span>
-              </div>
-              <div className="mb-2 flex items-baseline justify-center text-primary">
-                <span className="text-2xl font-semibold mr-1">Por R$</span>
-                <span className="text-6xl font-display font-bold">20,00</span>
-              </div>
-              <p className="text-center text-sm font-medium text-accent mb-8 bg-accent/10 py-1.5 rounded-full w-max mx-auto px-4 border border-accent/20">
-                Apenas R$ 2,00 por foto!
-              </p>
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="relative bg-gradient-to-b from-white to-primary/5 rounded-3xl p-8 border-2 border-primary shadow-2xl shadow-primary/20 overflow-hidden group"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
+                
+                <h3 className="text-2xl font-display font-bold text-primary mb-2 mt-2 text-center">OURO</h3>
+                <p className="text-sm text-muted-foreground mb-4 text-center min-h-[2.5rem]">Ensaio completo para o seu álbum de memórias</p>
+                
+                <div className="text-center mb-1">
+                  <span className="text-sm text-muted-foreground line-through">De: R$ 49,90</span>
+                </div>
+                <div className="mb-2 flex items-baseline justify-center text-primary">
+                  <span className="text-2xl font-semibold mr-1">Por R$</span>
+                  <span className="text-6xl font-display font-bold">20,00</span>
+                </div>
+                <p className="text-center text-sm font-medium text-accent mb-8 bg-accent/10 py-1.5 rounded-full w-max mx-auto px-4 border border-accent/20">
+                  Apenas R$ 2,00 por foto!
+                </p>
 
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center text-foreground font-medium">
-                  <CheckCircle2 className="w-6 h-6 text-primary mr-3 shrink-0" />
-                  <span><strong>10 Fotos</strong> Incríveis</span>
-                </li>
-                <li className="flex items-center text-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
-                  <span>Cenários Variados</span>
-                </li>
-                <li className="flex items-center text-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
-                  <span>Alta Resolução (4K)</span>
-                </li>
-                <li className="flex items-center text-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
-                  <span>Prioridade na Fila de IA</span>
-                </li>
-              </ul>
-              <WhatsAppButton text="Quero o Plano Ouro ✨" className="w-full relative shadow-lg shadow-primary/30" size="xl" />
-              
-              <div className="mt-6 flex items-center justify-center gap-2 text-sm text-foreground font-medium">
-                <svg className="w-5 h-5 text-[#32BCAD]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M7.323 1.846L.518 8.651c-.69.69-.69 1.81 0 2.5l6.805 6.805c.69.69 1.81.69 2.5 0l6.805-6.805c.69-.69.69-1.81 0-2.5L9.823 1.846c-.69-.69-1.81-.69-2.5 0zM15.42 1.846l6.805 6.805c.69.69.69 1.81 0 2.5l-6.805 6.805c-.69.69-1.81.69-2.5 0l-1.39-1.39 5.416-5.415c.69-.69.69-1.81 0-2.5l-5.416-5.415 1.39-1.39c.69-.69 1.81-.69 2.5 0z"/>
-                </svg>
-                Pague seguro via Pix
-              </div>
-            </motion.div>
+                <ul className="space-y-4 mb-8">
+                  <li className="flex items-center text-foreground font-medium">
+                    <CheckCircle2 className="w-6 h-6 text-primary mr-3 shrink-0" />
+                    <span><strong>10 Fotos</strong> Incríveis</span>
+                  </li>
+                  <li className="flex items-center text-foreground">
+                    <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
+                    <span>Cenários Variados</span>
+                  </li>
+                  <li className="flex items-center text-foreground">
+                    <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
+                    <span>Alta Resolução (4K)</span>
+                  </li>
+                  <li className="flex items-center text-foreground">
+                    <CheckCircle2 className="w-5 h-5 text-primary mr-3 shrink-0" />
+                    <span>Prioridade na Fila de IA</span>
+                  </li>
+                </ul>
+                <WhatsAppButton text="Quero o Plano Ouro" plan="ouro" className="w-full relative shadow-lg shadow-primary/30" size="xl" showIcon={true} />
+                
+                <div className="mt-6 flex items-center justify-center gap-2 text-sm text-foreground font-medium">
+                  <svg className="w-5 h-5 text-[#32BCAD]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7.323 1.846L.518 8.651c-.69.69-.69 1.81 0 2.5l6.805 6.805c.69.69 1.81.69 2.5 0l6.805-6.805c.69-.69.69-1.81 0-2.5L9.823 1.846c-.69-.69-1.81-.69-2.5 0zM15.42 1.846l6.805 6.805c.69.69.69 1.81 0 2.5l-6.805 6.805c-.69.69-1.81.69-2.5 0l-1.39-1.39 5.416-5.415c.69-.69.69-1.81 0-2.5l-5.416-5.415 1.39-1.39c.69-.69 1.81-.69 2.5 0z"/>
+                  </svg>
+                  Pague seguro via Pix
+                </div>
+              </motion.div>
+            </div>
 
             {/* SILVER */}
             <motion.div 
@@ -583,7 +586,7 @@ export default function Home() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
               <h3 className="text-xl font-display font-semibold text-muted-foreground mb-2">PRATA</h3>
-              <p className="text-sm text-muted-foreground mb-6 h-10">Plano Intermediário</p>
+              <p className="text-sm text-muted-foreground mb-6 min-h-[2.5rem]">Plano Intermediário — 5 cenários para escolher</p>
               <div className="mb-6 flex items-baseline">
                 <span className="text-2xl font-semibold mr-1">R$</span>
                 <span className="text-5xl font-display font-bold text-foreground">14,50</span>
@@ -602,7 +605,7 @@ export default function Home() {
                   <span>Alta Resolução (4K)</span>
                 </li>
               </ul>
-              <WhatsAppButton text="Quero Este Plano" variant="outline" className="w-full" size="lg" />
+              <WhatsAppButton text="Quero o Plano Prata" plan="prata" variant="outline" className="w-full" size="lg" showIcon={true} />
             </motion.div>
 
           </div>
@@ -640,7 +643,7 @@ export default function Home() {
             </p>
             
             <WhatsAppButton 
-              text="Garantir Minha Vaga Agora 🏃‍♀️💨" 
+              text="Garantir Minha Vaga Agora" 
               size="xl" 
               className="bg-white text-primary hover:bg-white/90 border-none shadow-[0_0_40px_rgba(255,255,255,0.4)] animate-pulse" 
             />

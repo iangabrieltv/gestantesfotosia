@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { WHATSAPP_URL } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { makeWhatsAppUrl } from "@/lib/utils";
+
+const WHATSAPP_URL = makeWhatsAppUrl("default");
 
 export function FloatingWhatsApp() {
   const [isHovered, setIsHovered] = useState(false);
@@ -14,19 +16,19 @@ export function FloatingWhatsApp() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:shadow-[0_8px_40px_rgba(37,211,102,0.6)] transition-all duration-300 group"
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:shadow-[0_8px_40px_rgba(37,211,102,0.6)] transition-shadow duration-300 group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       aria-label="Fale conosco no WhatsApp"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <motion.div 
+      <motion.div
         className="flex items-center gap-2 px-4 py-4 sm:px-5 sm:py-4"
         animate={isHovered ? { paddingRight: "1.25rem", paddingLeft: "1.25rem" } : {}}
       >
         <MessageCircle className="h-8 w-8 animate-bounce group-hover:animate-none" />
-        <motion.span 
+        <motion.span
           className="font-semibold text-lg overflow-hidden whitespace-nowrap hidden sm:block"
           initial={{ width: 0, opacity: 0 }}
           animate={{ width: isHovered ? "auto" : 0, opacity: isHovered ? 1 : 0 }}
