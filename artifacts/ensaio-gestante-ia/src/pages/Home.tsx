@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Star, CheckCircle2, Heart, Sparkles, Clock, ShieldCheck, Zap, Camera, Play, Check } from "lucide-react";
+import { Star, CheckCircle2, Heart, Sparkles, Clock, ShieldCheck, Zap, Camera, Check, Users, ImageIcon, AlertTriangle } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { SaleNotification } from "@/components/SaleNotification";
 import { BeforeAfterVisual } from "@/components/BeforeAfterVisual";
 import {
   Accordion,
@@ -109,6 +110,7 @@ export default function Home() {
     <div className="min-h-screen bg-background overflow-hidden selection:bg-primary/20">
       
       <FloatingWhatsApp />
+      <SaleNotification />
 
       {/* TOP BAR */}
       <div className="bg-gradient-to-r from-primary to-accent text-primary-foreground py-2 px-4 text-center text-xs sm:text-sm font-medium flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 shadow-md z-50 relative">
@@ -217,8 +219,11 @@ export default function Home() {
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
               className="flex flex-col items-center justify-center text-center pt-4 md:pt-0"
             >
-              <div className="text-4xl font-display font-bold text-foreground mb-2 flex items-center gap-2">
-                <span className="text-3xl">🤰</span> +<AnimatedNumber end={2847} />
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-3 mx-auto">
+                <Users className="w-7 h-7 text-primary" />
+              </div>
+              <div className="text-4xl font-display font-bold text-foreground mb-1">
+                +<AnimatedNumber end={2847} />
               </div>
               <p className="text-muted-foreground font-medium">Mamães Atendidas</p>
             </motion.div>
@@ -227,8 +232,11 @@ export default function Home() {
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: 0.1 }}
               className="flex flex-col items-center justify-center text-center pt-8 md:pt-0"
             >
-              <div className="text-4xl font-display font-bold text-foreground mb-2 flex items-center gap-2">
-                <span className="text-3xl">⭐</span> <AnimatedNumber end={4.9} duration={1} suffix="/5" />
+              <div className="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center mb-3 mx-auto">
+                <Star className="w-7 h-7 text-amber-500 fill-current" />
+              </div>
+              <div className="text-4xl font-display font-bold text-foreground mb-1">
+                <AnimatedNumber end={4.9} duration={1} suffix="/5" />
               </div>
               <p className="text-muted-foreground font-medium">Avaliação Média</p>
             </motion.div>
@@ -237,8 +245,11 @@ export default function Home() {
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: 0.2 }}
               className="flex flex-col items-center justify-center text-center pt-8 md:pt-0"
             >
-              <div className="text-4xl font-display font-bold text-foreground mb-2 flex items-center gap-2">
-                <span className="text-3xl">📸</span> +<AnimatedNumber end={28000} />
+              <div className="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center mb-3 mx-auto">
+                <ImageIcon className="w-7 h-7 text-rose-400" />
+              </div>
+              <div className="text-4xl font-display font-bold text-foreground mb-1">
+                +<AnimatedNumber end={28000} />
               </div>
               <p className="text-muted-foreground font-medium">Fotos Entregues</p>
             </motion.div>
@@ -474,7 +485,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground font-semibold text-sm mb-4">
-              <Zap className="w-4 h-4 fill-current text-accent" /> ⚡ Preço por tempo limitado
+              <Zap className="w-4 h-4 fill-current text-accent" /> Preço por tempo limitado
             </div>
             <h2 className="text-3xl md:text-5xl font-display text-foreground mb-4">Escolha o Seu Pacote</h2>
             <p className="text-lg text-muted-foreground">Valores promocionais de lançamento.</p>
@@ -597,7 +608,7 @@ export default function Home() {
           </div>
           
           <div className="mt-12 text-center flex items-center justify-center gap-2 text-foreground/80 font-medium">
-            <Check className="w-5 h-5 text-green-500" /> ✅ Satisfação garantida ou 100% do seu dinheiro de volta
+            <Check className="w-5 h-5 text-green-500" /> Satisfação garantida ou 100% do seu dinheiro de volta
           </div>
         </div>
       </section>
@@ -617,7 +628,8 @@ export default function Home() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
               </span>
-              ⚠️ Apenas 7 vagas disponíveis hoje!
+              <AlertTriangle className="w-5 h-5" />
+              Apenas 7 vagas disponíveis hoje!
             </div>
             
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
@@ -716,14 +728,14 @@ export default function Home() {
           
           {/* Trust Badges */}
           <div className="flex flex-wrap items-center justify-center gap-6 mb-16 text-sm text-white/80">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-green-400" /> 🔒 Site Seguro
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+              <ShieldCheck className="w-4 h-4 text-green-400" /> Site Seguro
             </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-primary" /> ✅ Satisfação Garantida
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Satisfação Garantida
             </div>
-            <div className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-accent fill-current" /> ⭐ +2.800 Clientes
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+              <Star className="w-4 h-4 text-amber-400 fill-current" /> +2.800 Clientes
             </div>
           </div>
 
