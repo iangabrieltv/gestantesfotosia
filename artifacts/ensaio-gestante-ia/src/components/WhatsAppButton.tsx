@@ -11,6 +11,8 @@ interface WhatsAppButtonProps {
   variant?: "default" | "outline" | "secondary";
   plan?: Plan;
   showIcon?: boolean;
+  /** Override the destination URL entirely (e.g. "#pricing" for scroll anchors) */
+  href?: string;
 }
 
 const sizeClasses = {
@@ -36,14 +38,16 @@ export function WhatsAppButton({
   variant = "default",
   plan = "default",
   showIcon = false,
+  href,
 }: WhatsAppButtonProps) {
-  const url = makeWhatsAppUrl(plan);
+  const isExternal = !href;
+  const url = href ?? makeWhatsAppUrl(plan);
 
   return (
     <a
       href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className={cn(
         "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-200 cursor-pointer select-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         sizeClasses[size],

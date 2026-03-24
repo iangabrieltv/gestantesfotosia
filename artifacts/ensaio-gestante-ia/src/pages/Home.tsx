@@ -168,7 +168,7 @@ export default function Home() {
             <motion.div variants={fadeInUp} className="flex flex-col items-center justify-center gap-4">
               <div className="relative group inline-block">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <WhatsAppButton text="Quero Meu Ensaio Agora" className="relative w-full sm:w-auto shadow-xl" size="xl" showIcon={true} />
+                <WhatsAppButton text="Quero Meu Ensaio Agora" href="#pricing" className="relative w-full sm:w-auto shadow-xl" size="xl" />
               </div>
               <p className="text-sm text-muted-foreground flex items-center justify-center gap-2 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
@@ -475,7 +475,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 text-center">
-            <WhatsAppButton text="Começar Agora" size="xl" showIcon={true} />
+            <WhatsAppButton text="Começar Agora" href="#pricing" size="xl" />
           </div>
         </div>
       </section>
@@ -644,6 +644,7 @@ export default function Home() {
             
             <WhatsAppButton 
               text="Garantir Minha Vaga Agora" 
+              href="#pricing"
               size="xl" 
               className="bg-white text-primary hover:bg-white/90 border-none shadow-[0_0_40px_rgba(255,255,255,0.4)] animate-pulse" 
             />
