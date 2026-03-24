@@ -1,0 +1,51 @@
+1. Mega Prompt: Imagem "Hero" de Antes e Depois (Inglês)
+
+Este prompt deve ser usado no DALL-E 3 ou Midjourney v7 para criar a imagem de impacto que ficará no topo do seu site. Ele utiliza a estética Sunset Lovers e Soft Luxury de 2026 para atrair o público feminino .
+
+"A high-end professional sales page hero banner for AI maternity photography. The layout features a split-screen with a soft, elegant curved divider. LEFT SIDE (The Relatable 'Before'): A casual smartphone selfie of a pregnant woman in a simple home environment, wearing everyday clothes, slightly dim natural lighting. RIGHT SIDE (The Magical 'After'): A breathtaking cinematic maternity portrait of the same woman in a dreamlike golden hour garden. She is wearing a luxurious, flowing silk champagne gown, surrounded by soft-focus flowers and ethereal sunbeams. THE OVERALL DESIGN: Soft textures, avoids plain white, using a palette of dusty rose, cream, and subtle gold accents. Elegant serif typography overlaying the center reading 'O Ensaio dos Seus Sonhos'. Sharp focus, photorealistic, 8k resolution, emotional and sophisticated atmosphere --ar 16:9 --v 7.0 --style raw"
+
+2. Estrutura da Página de Vendas (Copywriting)
+
+Seção 1: O Gancho (Hero)
+
+Headline: "O Ensaio Gestante dos Seus Sonhos sem Sair do Sofá! ✨🤰"
+
+Sub-headline: "Transforme fotos simples do seu celular em um ensaio de estúdio luxuoso com o poder da nossa Inteligência Artificial. Rápido, fácil e profissional."
+
+CTA Principal (Botão): (Leva para o WhatsApp).
+
+Seção 2: A Prova Visual (Galeria de Estilos)
+
+Apresente pequenos cards com os cenários que você oferece (Praia, Jardim, Estúdio Minimalista).
+
+Texto: "Escolha o cenário que combina com a sua história. Não precisa de maquiagem pesada nem aluguel de roupas caras — nossa tecnologia cuida de tudo."
+
+Seção 3: Como Funciona (3 Passos Simples)
+
+Reduza a ansiedade do cliente explicando o processo :
+
+
+
+Escolha seu Plano: Selecione o pacote que melhor te atende.
+
+Envie suas Fotos: Mande 3 fotos simples pelo WhatsApp (mesmo aquelas de pijama!).
+
+Receba a Magia: Em menos de 24 horas, seu ensaio profissional está pronto.
+
+Seção 4: Tabela de Preços (A "Escada de Valor")
+
+Use a técnica de ancoragem para vender o plano de R$ 20,00 :
+
+Plano Isca (Bronze): 1 Foto Profissional — R$ 5,50 (Para você testar nossa qualidade).
+
+Plano Premium (Ouro - Mais Vendido): 10 Fotos em cenários variados — R$ 20,00. (Apenas R$ 2,00 por foto! Ensaio completo para o seu álbum).
+
+Plano Intermediário (Prata): 5 Fotos — R$ 14,50.
+
+Seção 5: FAQ (Quebrando Objeções)
+
+"Vai ficar parecido comigo?" Sim! Nossa IA preserva 100% dos seus traços faciais originais .
+
+"Como faço o pagamento?" Aceitamos Pix para garantir o processamento imediato pela nossa IA.
+
+"Posso imprimir?" Sim, entregamos em alta resolução (4k), perfeito para quadros e álbuns físicos .

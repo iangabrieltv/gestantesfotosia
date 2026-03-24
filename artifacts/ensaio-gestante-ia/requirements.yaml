@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For smooth scroll animations and hover effects"
+  "lucide-react": "For beautiful icons"
+  "@radix-ui/react-accordion": "For the FAQ section"
+  "clsx": "For class merging"
+  "tailwind-merge": "For class merging"
+
+images:
+  - path: "artifacts/ensaio-gestante-ia/public/images/hero-bg.png"
+    description: "Soft elegant abstract fluid gradient in blush pink, cream, and warm gold with delicate sparkles, luxurious and feminine, slightly blurred"
+    aspect_ratio: "16:9"
+
+notes:
+  - "This is a purely static sales page with NO backend or database."
+  - "All buttons link to a static WhatsApp URL."
+  - "Using Framer Motion for scroll-triggered entry animations."
